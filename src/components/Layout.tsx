@@ -1,4 +1,5 @@
 import { Link, Outlet, useLocation } from 'react-router-dom';
+import Breadcrumbs from './Breadcrumbs';
 
 const navItems = [
   { text: 'Offices', path: '/' },
@@ -8,6 +9,15 @@ const navItems = [
 
 const Layout = () => {
   const location = useLocation();
+  const isNavActive = (itemPath: string) => {
+    if (itemPath === '/') {
+      return (
+        location.pathname === '/' ||
+        location.pathname.startsWith('/offices')
+      );
+    }
+    return location.pathname === itemPath;
+  };
 
   return (
     <div className="min-h-screen w-screen flex bg-gray-100">
@@ -23,7 +33,7 @@ const Layout = () => {
                 <Link
                   to={item.path}
                   className={`block px-4 py-2 rounded transition ${
-                    location.pathname === item.path
+                    isNavActive(item.path)
                       ? 'bg-blue-100 text-blue-700 font-semibold'
                       : 'text-gray-700 hover:bg-blue-50'
                   }`}
@@ -43,6 +53,7 @@ const Layout = () => {
         </header>
         <main className="flex-1 p-4 md:p-8 w-full flex justify-center">
           <div className="w-full max-w-5xl">
+            <Breadcrumbs />
             <Outlet />
           </div>
         </main>

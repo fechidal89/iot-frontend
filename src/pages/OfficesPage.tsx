@@ -38,7 +38,7 @@ const OfficesPage = () => {
                     to={`/offices/${office.id}`}
                     className="text-blue-600 hover:underline mr-2"
                   >
-                    View
+                    Book
                   </Link>
                 </td>
               </tr>
