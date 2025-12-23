@@ -41,29 +41,34 @@ const BookingsPage = () => {
             </tr>
           </thead>
           <tbody>
-            {bookings.map((booking, idx) => (
-              <tr
-                key={booking.id}
-                className={idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}
-              >
-                <td className="px-4 py-2">{idx + 1}</td>
-                <td className="px-4 py-2">{booking.office.name}</td>
-                <td className="px-4 py-2">{booking.email}</td>
-                <td className="px-4 py-2">{booking.bookingDate}</td>
-                <td className="px-4 py-2">
-                  {`${formatTime(booking.startTime)} - ${formatTime(booking.endTime)}`}
-                </td>
-                <td className="px-4 py-2">
-                  <button
-                    className="text-red-600 hover:underline"
-                    onClick={() => handleDelete(booking.id)}
-                    disabled={isDeleting}
-                  >
-                    {isDeleting ? 'Deleting...' : 'Delete'}
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {bookings.map((booking, idx) => {
+              const rowNumber = pagination
+                ? (pagination.itemsPerPage * (pagination.currentPage - 1)) + idx + 1
+                : idx + 1;
+              return (
+                <tr
+                  key={booking.id}
+                  className={idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}
+                >
+                  <td className="px-4 py-2">{rowNumber}</td>
+                  <td className="px-4 py-2">{booking.office.name}</td>
+                  <td className="px-4 py-2">{booking.email}</td>
+                  <td className="px-4 py-2">{booking.bookingDate}</td>
+                  <td className="px-4 py-2">
+                    {`${formatTime(booking.startTime)} - ${formatTime(booking.endTime)}`}
+                  </td>
+                  <td className="px-4 py-2">
+                    <button
+                      className="text-red-600 hover:underline"
+                      onClick={() => handleDelete(booking.id)}
+                      disabled={isDeleting}
+                    >
+                      {isDeleting ? 'Deleting...' : 'Delete'}
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
