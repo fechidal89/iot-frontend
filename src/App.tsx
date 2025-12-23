@@ -12,10 +12,10 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route index element={<SitesPage />} />
-          <Route path="offices" element={<OfficesPage />} />
+          <Route index element={<OfficesPage />} />
           <Route path="offices/:id" element={<OfficeDetailsPage />} />
           <Route path="bookings" element={<BookingsPage />} />
+          <Route path="sites" element={<SitesPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

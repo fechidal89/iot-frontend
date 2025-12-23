@@ -1,4 +1,3 @@
-
 import { useBookings } from '../hooks/useBookings';
 import { useDeleteBooking } from '../hooks/useDeleteBooking';
 
@@ -14,7 +13,6 @@ const BookingsPage = () => {
   const formatTime = (isoString: string) => {
     if (!isoString) return '';
     const date = new Date(isoString);
-    // Use toLocaleTimeString to get the time in a user-friendly format with AM/PM
     return date.toLocaleTimeString('en-US', {
       hour: 'numeric',
       minute: '2-digit',
@@ -22,51 +20,85 @@ const BookingsPage = () => {
     });
   };
 
-  if (isLoading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error}</div>;
+  if (isLoading) return <div className="text-center py-8">Loading...</div>;
+  if (error) return <div className="text-red-600 text-center py-8">Error: {error}</div>;
 
   return (
-    <div>
-      <h2>Bookings</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Office</th>
-            <th>Email</th>
-            <th>Date</th>
-            <th>Time</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {bookings.map((booking) => (
-            <tr key={booking.id}>
-              <td>{booking.id}</td>
-              <td>{booking.office.name}</td>
-              <td>{booking.email}</td>
-              <td>{booking.bookingDate}</td>
-              <td>{`${formatTime(booking.startTime)} - ${formatTime(booking.endTime)}`}</td>
-              <td>
-                <button onClick={() => handleDelete(booking.id)} disabled={isDeleting}>
-                  {isDeleting ? 'Deleting...' : 'Delete'}
-                </button>
-              </td>
+    <div className="bg-white rounded-lg shadow p-6">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-2xl font-bold">Bookings</h2>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="min-w-full border rounded">
+          <thead>
+            <tr className="bg-gray-50">
+              <th className="px-4 py-2 text-left w-12">#</th>
+              <th className="px-4 py-2 text-left">Office</th>
+              <th className="px-4 py-2 text-left">Email</th>
+              <th className="px-4 py-2 text-left">Date</th>
+              <th className="px-4 py-2 text-left">Time</th>
+              <th className="px-4 py-2 text-left">Actions</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-
+          </thead>
+          <tbody>
+            {bookings.map((booking, idx) => (
+              <tr
+                key={booking.id}
+                className={idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}
+              >
+                <td className="px-4 py-2">{idx + 1}</td>
+                <td className="px-4 py-2">{booking.office.name}</td>
+                <td className="px-4 py-2">{booking.email}</td>
+                <td className="px-4 py-2">{booking.bookingDate}</td>
+                <td className="px-4 py-2">
+                  {`${formatTime(booking.startTime)} - ${formatTime(booking.endTime)}`}
+                </td>
+                <td className="px-4 py-2">
+                  <button
+                    className="text-red-600 hover:underline"
+                    onClick={() => handleDelete(booking.id)}
+                    disabled={isDeleting}
+                  >
+                    {isDeleting ? 'Deleting...' : 'Delete'}
+                  </button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       {pagination && (
-        <div>
-          <button onClick={() => setPage(pagination.currentPage - 1)} disabled={pagination.currentPage === 1}>Previous</button>
-          <span>Page {pagination.currentPage} of {pagination.totalPages}</span>
-          <button onClick={() => setPage(pagination.currentPage + 1)} disabled={pagination.currentPage === pagination.totalPages}>Next</button>
-          <select value={pagination.itemsPerPage} onChange={(e) => setLimit(Number(e.target.value))}>
-            <option value={5}>5 per page</option>
-            <option value={10}>10 per page</option>
-            <option value={20}>20 per page</option>
-          </select>
+        <div className="flex items-center justify-between mt-4">
+          <div>
+            <button
+              className="px-3 py-1 rounded bg-gray-200 mr-2 disabled:opacity-50"
+              onClick={() => setPage(pagination.currentPage - 1)}
+              disabled={pagination.currentPage === 1}
+            >
+              Previous
+            </button>
+            <button
+              className="px-3 py-1 rounded bg-gray-200 disabled:opacity-50"
+              onClick={() => setPage(pagination.currentPage + 1)}
+              disabled={pagination.currentPage === pagination.totalPages}
+            >
+              Next
+            </button>
+          </div>
+          <div>
+            <span className="mr-2">
+              Page {pagination.currentPage} of {pagination.totalPages}
+            </span>
+            <select
+              className="border rounded px-2 py-1"
+              value={pagination.itemsPerPage}
+              onChange={(e) => setLimit(Number(e.target.value))}
+            >
+              <option value={5}>5 per page</option>
+              <option value={10}>10 per page</option>
+              <option value={20}>20 per page</option>
+            </select>
+          </div>
         </div>
       )}
     </div>

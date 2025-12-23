@@ -1,33 +1,40 @@
-
 import { useSites } from '../hooks/useSites';
 
 const SitesPage = () => {
   const { sites, isLoading, error } = useSites();
 
-  if (isLoading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error}</div>;
+  if (isLoading) return <div className="text-center py-8">Loading...</div>;
+  if (error) return <div className="text-red-600 text-center py-8">Error: {error}</div>;
 
   return (
-    <div>
-      <h2>Sites</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Location</th>
-          </tr>
-        </thead>
-        <tbody>
-          {sites.map((site) => (
-            <tr key={site.id}>
-              <td>{site.id}</td>
-              <td>{site.name}</td>
-              <td>{site.location ? `${site.location.coordinates[0]}, ${site.location.coordinates[1]}` : 'N/A'}</td>
+    <div className="bg-white rounded-lg shadow p-6">
+      <div className="flex items-center justify-between mb-6">
+        <h2 className="text-2xl font-bold">Sites</h2>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="min-w-full border rounded">
+          <thead>
+            <tr className="bg-gray-50">
+              <th className="px-4 py-2 text-left w-12">#</th>
+              <th className="px-4 py-2 text-left">Name</th>
+              <th className="px-4 py-2 text-left">Location</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {sites.map((site, idx) => (
+              <tr key={site.id} className={idx % 2 === 0 ? 'bg-white' : 'bg-gray-50'}>
+                <td className="px-4 py-2">{idx + 1}</td>
+                <td className="px-4 py-2">{site.name}</td>
+                <td className="px-4 py-2">
+                  {site.location
+                    ? `${site.location.coordinates[0]}, ${site.location.coordinates[1]}`
+                    : 'N/A'}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 };
