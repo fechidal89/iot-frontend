@@ -6,6 +6,7 @@ import type {
   CreateBookingDto,
   ErrorResponseDto,
   PaginatedBookings,
+  OfficeDto,
 } from '../types/dto';
 
 // Axios instance for endpoints
@@ -59,13 +60,7 @@ export const getOfficeById = async (id: string): Promise<Office> => {
   return response.data;
 };
 
-export async function createOffice(dto: {
-  name: string;
-  capacity: number;
-  reference?: string;
-  description?: string;
-  siteId: string;
-}) {
+export async function createOffice(dto: OfficeDto) {
   const res = await fetch(`${import.meta.env.VITE_API_URL}/offices`, {
     method: 'POST',
     headers: {

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { createOffice } from '../services/api';
+import type { OfficeDto } from '../types/dto';
 
 interface CreateOfficeFormProps {
   siteId: string;
@@ -32,7 +33,7 @@ const CreateOfficeForm = ({ siteId }: CreateOfficeFormProps) => {
         reference: reference.trim() || undefined,
         description: description.trim() || undefined,
         site: { id: siteId }
-      });
+      } as OfficeDto);
       setName('');
       setCapacity('');
       setReference('');
