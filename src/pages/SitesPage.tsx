@@ -26,6 +26,7 @@ const SitesPage = () => {
               <th className="px-4 py-2 text-left w-12">#</th>
               <th className="px-4 py-2 text-left">Name</th>
               <th className="px-4 py-2 text-left">Location</th>
+              <th className="px-4 py-2 text-left">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -37,6 +38,14 @@ const SitesPage = () => {
                   {site.location
                     ? `${site.location.coordinates[0]}, ${site.location.coordinates[1]}`
                     : 'N/A'}
+                </td>
+                <td className="px-4 py-2">
+                  <button
+                    className="text-blue-600 hover:underline"
+                    onClick={() => navigate(`/sites/${site.id}`)}
+                  >
+                    View
+                  </button>
                 </td>
               </tr>
             ))}

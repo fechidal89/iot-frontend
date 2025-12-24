@@ -1,4 +1,3 @@
-
 export interface Site {
   id: string;
   name: string;
@@ -57,4 +56,22 @@ export interface PaginatedBookings {
     next: string;
     last: string;
   };
+}
+
+export interface SiteDto {
+  id: string;
+  name: string;
+  location?: {
+    type: string;
+    coordinates: [number, number];
+  };
+}
+
+export interface OfficeDto {
+  id: string;
+  name: string;
+  capacity: number;
+  reference?: string;
+  description?: string;
+  site: SiteDto;
 }

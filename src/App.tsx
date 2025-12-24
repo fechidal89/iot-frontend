@@ -5,6 +5,7 @@ import OfficesPage from './pages/OfficesPage';
 import OfficeDetailsPage from './pages/OfficeDetailsPage';
 import BookingsPage from './pages/BookingsPage';
 import SiteCreatePage from './pages/SiteCreatePage';
+import SiteDetailsPage from './pages/SiteDetailsPage';
 import './App.css';
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
           <Route path="bookings" element={<BookingsPage />} />
           <Route path="sites" element={<SitesPage />} />
           <Route path="sites/new" element={<SiteCreatePage />} />
+          <Route path="sites/:id" element={<SiteDetailsPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
