@@ -1,7 +1,9 @@
 import { useSites } from '../hooks/useSites';
+import { useNavigate } from 'react-router-dom';
 
 const SitesPage = () => {
   const { sites, isLoading, error } = useSites();
+  const navigate = useNavigate();
 
   if (isLoading) return <div className="text-center py-8">Loading...</div>;
   if (error) return <div className="text-red-600 text-center py-8">Error: {error}</div>;
@@ -10,6 +12,12 @@ const SitesPage = () => {
     <div className="bg-white rounded-lg shadow p-6">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold">Sites</h2>
+        <button
+          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition"
+          onClick={() => navigate('/sites/new')}
+        >
+          Add Site
+        </button>
       </div>
       <div className="overflow-x-auto">
         <table className="min-w-full border rounded">

@@ -1,4 +1,3 @@
-
 import axios from 'axios';
 import type { Site, Office, Booking, CreateBookingDto, ErrorResponseDto, PaginatedBookings } from '../types/dto';
 
@@ -55,3 +54,18 @@ export const createBooking = async (booking: CreateBookingDto): Promise<Booking>
 export const deleteBooking = async (id: string): Promise<void> => {
   await apiClient.delete(`/bookings/${id}`);
 };
+
+export async function createSite(site: { name: string; location: { coordinates: [number, number] } }) {
+  const res = await fetch(`${import.meta.env.VITE_API_URL}/sites`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': import.meta.env.VITE_API_KEY,
+    },
+    body: JSON.stringify(site),
+  });
+  if (!res.ok) {
+    throw new Error('Failed to create site');
+  }
+  return res.json();
+}

@@ -1,10 +1,10 @@
-
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import SitesPage from './pages/SitesPage';
 import OfficesPage from './pages/OfficesPage';
 import OfficeDetailsPage from './pages/OfficeDetailsPage';
 import BookingsPage from './pages/BookingsPage';
+import SiteCreatePage from './pages/SiteCreatePage';
 import './App.css';
 
 function App() {
@@ -17,6 +17,7 @@ function App() {
           <Route path="offices/:id" element={<OfficeDetailsPage />} />
           <Route path="bookings" element={<BookingsPage />} />
           <Route path="sites" element={<SitesPage />} />
+          <Route path="sites/new" element={<SiteCreatePage />} />
         </Route>
       </Routes>
     </BrowserRouter>
